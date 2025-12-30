@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abiodun Christopher Akinola - Quantity Surveyor Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --light: #e5e5e5;
+            --white: #FFFFFF;
+            --gray: #6c757d;
+            --dark-gray: #2c3e50;
+            --navy: #1e3a5f;
+            --gradient: linear-gradient(135deg, #1e3a5f 0%, #0f3460 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--primary);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hire-btn {
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .hire-btn:hover {
+            background: #0a2744;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(15, 52, 96, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 80px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 80px 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5em;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .hero-content h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            font-size: 1.15em;
+            color: var(--secondary);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05em;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0a2744;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(15, 52, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .profile-img-container {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            padding: 30px;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+        }
+
+        .profile-info h3 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: var(--light);
+            font-size: 1.1em;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+            padding: 120px 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            font-size: 1.2em;
+            color: var(--secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .credentials {
+            display: grid;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .credential-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .credential-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+
+        .credential-text h4 {
+            font-size: 1.1em;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .credential-text p {
+            font-size: 0.95em;
+            color: var(--secondary);
+            margin: 0;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 120px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2em;
+            margin-bottom: 25px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.5em;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .skill-card p {
+            color: var(--secondary);
+            line-height: 1.7;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: #f8f9fa;
+            padding: 120px 40px;
+        }
+
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9em;
+        }
+
+        .project-content {
+            padding: 35px;
+        }
+
+        .project-content h3 {
+            font-size: 1.6em;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .project-content p {
+            color: var(--secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 8px 18px;
+            background: rgba(15, 52, 96, 0.1);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 120px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 50px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -56px;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5em;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h4 {
+            color: var(--secondary);
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .timeline-content p {
+            color: var(--secondary);
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--primary);
+            color: white;
+            padding: 120px 40px;
+        }
+
+        .contact .section-label {
+            color: var(--accent);
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact .section-description {
+            color: var(--light);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8em;
+        }
+
+        .contact-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: var(--light);
+            font-size: 1.05em;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .download-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .download-section p {
+            color: var(--light);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1d2e;
+            color: var(--light);
+            text-align: center;
+            padding: 40px;
+        }
+
+        footer p {
+            font-size: 0.95em;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5em;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .section-title {
+                font-size: 2.5em;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Abiodun<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="hire-btn">Hire Me</a>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Abiodun</span> Christopher Akinola</h1>
+            <p class="hero-subtitle">Quantity Surveyor | MNIQS | MGBCN</p>
+            <p class="hero-description">Transforming construction projects across Nigeria and East Africa through precision cost management, innovative solutions, and excellence in project delivery.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">9+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">450+</span>
+                    <span class="stat-label">Units Delivered</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">25%</span>
+                    <span class="stat-label">Cost Savings</span>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="profile-card">
+                <div class="profile-img-container">
+                    <img src="your-photo.jpg" alt="Abiodun Christopher Akinola" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding: 40px; text-align: center; color: #666; font-size: 1.1em;\'>Add Your<br>Professional Photo<br>Here</div>'">
+                </div>
+                <div class="profile-info">
+                    <h3>Abiodun Akinola</h3>
+                    <p>Quantity Surveyor</p>
+                    <div class="social-links">
+                        <a href="https://linkedin.com/in/abiodun-christopher-akinola-80364b11b" target="_blank">in</a>
+                        <a href="mailto:akinolaca@gmail.com">✉</a>
+                        <a href="tel:+2347066619598">📱</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <p class="section-label">About Me</p>
+            <h2 class="section-title">Driving Excellence in Construction</h2>
+            <p class="section-description">Combining technical expertise with innovative solutions to deliver exceptional results</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <p>A results-driven Quantity Surveyor with over nine years' experience delivering high-quality costing, assessments, BoQs, valuations, and technical documentation for infrastructure and building projects across Nigeria and East Africa.</p>
+                
+                <p>Skilled in supporting multidisciplinary teams of architects, engineers, and technical specialists to produce clear, accurate inputs for project planning, feasibility studies, tender evaluation, and construction supervision.</p>
+                
+                <p>Proven track record of creating efficient reporting systems, improving accuracy by up to 90%, and achieving cost savings of 20-25% through effective negotiation and value engineering.</p>
+            </div>
+
+            <div class="credentials">
+                <div class="credential-item">
+                    <div class="credential-icon">🎓</div>
+                    <div class="credential-text">
+                        <h4>B.Tech Quantity Surveying</h4>
+                        <p>Federal University of Technology, Akure (Second Class Upper)</p>
+                    </div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-icon">🏆</div>
+                    <div class="credential-text">
+                        <h4>Professional Memberships</h4>
+                        <p>MNIQS | MGBCN</p>
+                    </div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-icon">📜</div>
+                    <div class="credential-text">
+                        <h4>Certifications</h4>
+                        <p>Construction PM (Columbia) | Google PM Certificate</p>
+                    </div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-icon">🌍</div>
+                    <div class="credential-text">
+                        <h4>International Experience</h4>
+                        <p>Nigeria & East Africa (Djibouti)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-header">
+            <p class="section-label">Expertise</p>
+            <h2 class="section-title">Core Competencies</h2>
+            <p class="section-description">Comprehensive skills across the full project lifecycle</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">📊</div>
+                <h3>Cost Estimation</h3>
+                <p>Expert in BoQ preparation, specifications, preliminary and detailed cost estimates for diverse infrastructure projects.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💰</div>
+                <h3>Financial Management</h3>
+                <p>Tender evaluation, market intelligence, budget control with proven 20-25% cost savings track record.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🏗️</div>
+                <h3>Valuations & Certifications</h3>
+                <p>Interim valuations, payment certifications, variation analysis, and comprehensive financial reporting.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h3>Digital Tools & BIM</h3>
+                <p>Proficient in Bluebeam Revu, Planswift, Revit, AutoCAD for advanced digital take-off and measurements.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">📈</div>
+                <h3>Project Management</h3>
+                <p>Site supervision, multidisciplinary coordination, construction operations, and strategic planning.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">⚙️</div>
+                <h3>Process Innovation</h3>
+                <p>Developed systems improving reporting accuracy by 90% and reducing defective works by 30%.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <p class="section-label">Portfolio</p>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-description">Showcasing successful delivery across Nigeria and East Africa</p>
+        </div>
+
+        <div class="projects-container">
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="project1.jpg" alt="Djibouti Housing Project" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display: flex; align-items: center; justify-content: center; height: 100%; color: white; font-size: 1.2em; text-align: center; padding: 40px;\'>450+ Units Housing<br>Infrastructure Project<br>Djibouti, East Africa</div>'">
+                        <div class="project-overlay">2025</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>450+ Unit Housing Infrastructure</h3>
+                        <p>Led QS support for multiple infrastructure and building projects in Djibouti. Developed comprehensive cost reporting system tracking valuations, execution costs, and payment flows for each unit.</p>
+                        <div class="project-tags">
+                            <span class="tag">Infrastructure</span>
+                            <span class="tag">Residential</span>
+                            <span class="tag">East Africa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="project2.jpg" alt="Maitama Residential" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display: flex; align-items: center; justify-content: center; height: 100%; color: white; font-size: 1.2em; text-align: center; padding: 40px;\'>High-Profile<br>Residential Apartments<br>Maitama, Abuja</div>'">
+                        <div class="project-overlay">2021-2024</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Luxury Residential - Maitama</h3>
+                        <p>Successfully delivered high-profile residential apartment ahead of schedule. Achieved 25% cost reduction through strategic value engineering and site management.</p>
+                        <div class="project-tags">
+                            <span class="tag">Residential</span>
+                            <span class
